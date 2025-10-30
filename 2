@@ -1,0 +1,53 @@
+using System;
+
+// 1. Методы с разными типами доступа
+public class Calculator
+{
+    // Публичный метод
+    public int Add(int a, int b) => a + b;
+
+    // Приватный метод
+    private int Multiply(int a, int b) => a * b;
+
+    // Внутренний метод
+    internal double Divide(double a, double b) => a / b;
+}
+
+// 2. Класс Пользователь
+public class User
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public string Email { get; set; }
+    public string Phone { get; set; }
+
+    public User(string firstName, string lastName, string email, string phone)
+    {
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
+        Phone = phone;
+    }
+
+    public void DisplayInfo()
+    {
+        Console.WriteLine($"{FirstName} {LastName}");
+        Console.WriteLine($"Email: {Email}, Phone: {Phone}");
+    }
+}
+
+// Использование
+class Program
+{
+    static void Main()
+    {
+        // Методы
+        var calc = new Calculator();
+        Console.WriteLine(calc.Add(5, 3)); // 8
+                                           // calc.Multiply(2,3) - ошибка, приватный
+
+        // Пользователь
+        var user = new User("Алексей", "Иванов", "alexey@mail.ru", "+79144585678");
+        user.DisplayInfo();
+    }
+}
